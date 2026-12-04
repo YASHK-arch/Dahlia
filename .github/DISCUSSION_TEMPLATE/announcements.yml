@@ -1,0 +1,14 @@
+title: "[Announcement]: "
+labels: ["announcement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Maintainer-only announcements for Dahlia Studio releases, new pipeline stages, and research updates.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Announcement Summary
+      description: Key release highlights, breaking changes, or milestone updates.
+    validations:
+      required: true

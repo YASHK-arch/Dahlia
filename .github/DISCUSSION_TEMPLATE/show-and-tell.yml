@@ -1,0 +1,13 @@
+title: "[Showcase]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your Dahlia Studio character renders, turntables, custom grooms, shaders, or MCP-automated pipelines!
+  - type: textarea
+    id: showcase
+    attributes:
+      label: Render / Workflow Showcase
+      description: Attach renders or videos and describe the stages, HDRIs, and tweaks used.
+    validations:
+      required: true

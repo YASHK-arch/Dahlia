@@ -9,7 +9,7 @@ from bpy.types import Operator, Panel
 
 from ..bridge.dependency_manager import check_environment
 from .mcp_automation import auto_heal_scene, dahlia_status, run_pipeline, run_stage
-from .registry import PIPELINE_STAGES, STAGE_MAP
+from .registry import PIPELINE_STAGES
 from .stubs import execute_stub_node
 
 

@@ -1,0 +1,19 @@
+title: "[Idea]: "
+labels: ["type: feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Brainstorm future pipeline stages (e.g., FashionCraft garments, Deep RL head auto-solve, Sketchfab/Z-Emotion asset search, or MCP QA loops).
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea Overview
+      description: What problem does this solve and how should it integrate with `combined_layer` or `engines/`?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Research Papers / Repos / References
+      description: Link relevant repositories, papers, or sections in `docs/dahlia_report.txt`.

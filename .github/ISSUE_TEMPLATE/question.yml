@@ -1,0 +1,38 @@
+name: Question
+description: Ask a question about Blender 5.2 setup, Character DNA, CUDA solvers, or MCP automation.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check [SUPPORT.md](https://github.com/YASHK-arch/Dahlia/blob/main/SUPPORT.md) and search [existing issues](https://github.com/YASHK-arch/Dahlia/issues) before asking. If GitHub Discussions is enabled on the repository, general Q&A may be moved there.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-flight Check
+      options:
+        - label: I searched existing GitHub Issues and read SUPPORT.md
+          required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Question Category
+      options:
+        - "Blender 5.2+ Extension & Character DNA Setup"
+        - "Stage 2 Facial Micro-Tuning / CUDA Solver"
+        - "Stage 4 Im2Haircut Grooming"
+        - "Agent-MCP Automation (`dahlia_mcp`)"
+        - "Future Roadmap & Stub Nodes"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Question Details
+      description: Share your goal, setup context, and what you have tried so far.
+    validations:
+      required: true

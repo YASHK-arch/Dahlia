@@ -1,0 +1,26 @@
+name: Community Health
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome-first-time-contributors:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome new issue authors and PR contributors
+        uses: actions/first-interaction@v1
+        with:
+          repo-token: "${{ secrets.GITHUB_TOKEN }}"
+          issue-message: |
+            Welcome to **Dahlia**! Thank you for opening your first issue.
+            While we triage this, please check [SUPPORT.md](https://github.com/YASHK-arch/Dahlia/blob/main/SUPPORT.md) for quick troubleshooting steps.
+          pr-message: |
+            Thank you for opening your first Pull Request in **Dahlia**!
+            Please make sure `python scripts/package_combined_plugin.py` and `python scripts/verify_combined_plugin.py` pass and review [CONTRIBUTING.md](https://github.com/YASHK-arch/Dahlia/blob/main/CONTRIBUTING.md).

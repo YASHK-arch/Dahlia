@@ -1,0 +1,43 @@
+name: Documentation Issue
+description: Report missing, unclear, or inaccurate documentation in README, architecture docs, or MCP specs.
+title: "[Docs]: "
+labels: ["type: docs", "status: triage"]
+body:
+  - type: dropdown
+    id: doc_type
+    attributes:
+      label: Documentation Issue Type
+      options:
+        - "Missing documentation"
+        - "Incorrect or outdated steps"
+        - "Unclear explanation / needs example"
+        - "Broken link or image"
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: File / Section Location
+      description: Which file or section needs attention?
+      placeholder: "README.md#quick-start---5-minutes or docs/architecture.md"
+    validations:
+      required: true
+
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Suggested Improvement
+      description: Describe what should be added, corrected, or clarified.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority Level
+      options:
+        - "priority: low"
+        - "priority: medium"
+        - "priority: high"
+      default: 1

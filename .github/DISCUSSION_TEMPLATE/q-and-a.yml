@@ -1,0 +1,26 @@
+title: "[Q&A]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask questions about setting up Dahlia Studio, Character DNA, CUDA solvers, or Blender MCP automation. Check [SUPPORT.md](https://github.com/YASHK-arch/Dahlia/blob/main/SUPPORT.md) first.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Relevant Stage / Area
+      options:
+        - "Stage 1: Character Assembly"
+        - "Stage 2: Facial Micro-Tuning"
+        - "Stage 4: Im2Haircut Groom"
+        - "Agent-MCP (`dahlia_mcp`)"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: Include Blender version, GPU/PyTorch setup, and any error output.
+    validations:
+      required: true
