@@ -1,0 +1,93 @@
+"""External Python pipeline runner coordinating CUDA engines, future stub nodes, and Blender CLI."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from engines.future_stubs import ALL_FUTURE_NODES
+from .config import find_pytorch_python, get_repo_root
+
+
+class DahliaPipelineOrchestrator:
+    """Coordinates off-line CUDA engine scripts and Blender MCP stage execution."""
+
+    def __init__(self, repo_root: Path | None = None, pytorch_python: Path | None = None) -> None:
+        self.repo_root = (repo_root or get_repo_root()).resolve()
+        self.pytorch_python = pytorch_python or find_pytorch_python()
+        self.outputs_dir = self.repo_root / "outputs"
+        self.outputs_dir.mkdir(parents=True, exist_ok=True)
+
+    def run_facial_micro_tuning_cuda(self, ref_dir: Path | None = None) -> dict[str, Any]:
+        if self.pytorch_python is None:
+            return {"ok": False, "error": "CUDA PyTorch python executable not found."}
+
+        scripts_dir = self.repo_root / "engines" / "facial_micro_tuning" / "scripts"
+        steps = [
+            ("02_extract_reference_features.py", ["--ref_dir", str(ref_dir)] if ref_dir else []),
+            ("03_run_inverse_tuning.py", []),
+            ("04_enhance_pbr_and_eyes.py", []),
+        ]
+        for script_name, extra_args in steps:
+            cmd = [str(self.pytorch_python), str(scripts_dir / script_name), *extra_args]
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            if proc.returncode != 0:
+                return {
+                    "ok": False,
+                    "failed_script": script_name,
+                    "stderr": proc.stderr[-1000:],
+                }
+
+        bundle_dir = self.outputs_dir / "dahlia_micro_tuned"
+        return {
+            "ok": (bundle_dir / "TuningBundleManifest.json").is_file(),
+            "bundle_dir": str(bundle_dir),
+        }
+
+    def run_im2haircut_cuda(
+        self,
+        image_path: Path,
+        metahuman_npz: Path,
+        out_dir: Path | None = None,
+        strands: int = 24000,
+        iters: int = 220,
+    ) -> dict[str, Any]:
+        if self.pytorch_python is None:
+            return {"ok": False, "error": "CUDA PyTorch python executable not found."}
+
+        script = self.repo_root / "engines" / "im2haircut_metahuman" / "scripts" / "02_reconstruct_ponytail_groom.py"
+        target_out = out_dir or (self.outputs_dir / "dahlia_ponytail")
+        cmd = [
+            str(self.pytorch_python),
+            str(script),
+            "--image",
+            str(image_path),
+            "--metahuman_npz",
+            str(metahuman_npz),
+            "--out_dir",
+            str(target_out),
+            "--strands",
+            str(strands),
+            "--iters",
+            str(iters),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            return {"ok": False, "failed_script": script.name, "stderr": proc.stderr[-1000:]}
+        return {
+            "ok": (target_out / "GroomBundleManifest.json").is_file(),
+            "bundle_dir": str(target_out),
+        }
+
+    def run_future_stub(self, stage_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+        node = ALL_FUTURE_NODES.get(stage_id)
+        if node is None:
+            return {"ok": False, "status": "UNKNOWN_STUB", "stage_id": stage_id}
+        return node.run(payload).to_dict()
+
+    def save_state(self, state: dict[str, Any]) -> Path:
+        state_file = self.outputs_dir / "pipeline_state.json"
+        state_file.write_text(json.dumps(state, indent=2, default=str), encoding="utf-8")
+        return state_file

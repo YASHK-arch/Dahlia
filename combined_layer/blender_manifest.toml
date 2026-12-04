@@ -1,0 +1,34 @@
+schema_version = "1.0.0"
+
+id = "dahlia_studio"
+name = "Dahlia Studio (Combined Layer)"
+tagline = "Unified MetaHuman Assembly, Facial Micro-Tuning, Im2Haircut Grooming, and MCP Agent Pipeline"
+version = "1.0.0"
+type = "add-on"
+
+maintainer = "Yash Kumar (Dahlia Research)"
+website = "https://github.com/YASHK-arch/Dahlia"
+
+blender_version_min = "5.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = [
+    "2026 Yash Kumar / Dahlia Research",
+]
+
+tags = ["Import-Export", "Rigging", "Physics", "Material", "Lighting"]
+
+[permissions]
+files = "Read/write MetaHuman manifests, DNA/groom/tuning bundles, PBR maps, and invoke local PyTorch CUDA solvers"
+network = "Browse and download CC0 HDRIs from Poly Haven and query optional free asset catalogs"
+
+[build]
+paths_exclude_pattern = [
+    "__pycache__/",
+    "*.pyc",
+    "*.pyo",
+    ".git/",
+    "*.blend1",
+    ".DS_Store",
+    "Thumbs.db",
+]
