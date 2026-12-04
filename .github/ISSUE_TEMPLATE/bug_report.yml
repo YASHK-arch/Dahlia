@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report a bug in Dahlia Studio (combined_layer), CUDA engines, or MCP pipeline orchestration.
+title: "[Bug]: "
+labels: ["type: bug", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Please search [existing issues](https://github.com/YASHK-arch/Dahlia/issues) and check [SUPPORT.md](https://github.com/YASHK-arch/Dahlia/blob/main/SUPPORT.md) first.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Module / Area
+      options:
+        - "combined_layer / Dahlia Studio Packaging"
+        - "Stage 1: Character Assembly"
+        - "Stage 2: Facial Micro-Tuning (fmt_core / Blender)"
+        - "Stage 4: Im2Haircut MetaHuman (i2h_metahuman / Blender)"
+        - "Pipeline Orchestrator / Blender MCP (`dahlia_mcp`)"
+        - "Future Stub Nodes (`engines/future_stubs`)"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: Provide your OS, Blender version, Character DNA version, and GPU/PyTorch details.
+      value: |
+        - OS: (e.g. Windows 11 x64)
+        - Blender Version: (e.g. 5.2.0 LTS)
+        - Character DNA Version: (e.g. 0.14.5 / 0.15.1)
+        - PyTorch / CUDA Version (if applicable): (e.g. PyTorch 2.x + CUDA 12.8, RTX 5080)
+        - Dahlia Commit / Version: (e.g. v1.0.0)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps or MCP/Blender script needed to trigger the issue.
+      placeholder: |
+        1. Install dist/dahlia_studio-1.0.0.zip in Blender 5.2
+        2. Run ...
+        3. Observe error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: Describe what you expected to happen and what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs / `dahlia_mcp["status"]()` Output
+      description: Paste any Blender console tracebacks or JSON status output.
+      render: text
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots / Viewport Captures
+      description: Drag and drop screenshots or renders if applicable.

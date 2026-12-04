@@ -32,3 +32,7 @@ dev = [
 line-length = 120
 target-version = "py311"
 exclude = ["external_engines", "outputs", "dist", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF012"]

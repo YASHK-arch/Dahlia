@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import traceback
 from pathlib import Path
 from typing import Any
@@ -19,13 +20,15 @@ from ..bridge.dependency_manager import (
 from .registry import STAGE_MAP, list_stages
 from .stubs import execute_stub_node
 
+logger = logging.getLogger("dahlia_studio.mcp")
+
 
 def _record_summary(scene: bpy.types.Scene | None, payload: dict[str, Any]) -> None:
     if scene is not None and hasattr(scene, "dahlia_pipeline"):
         try:
             scene.dahlia_pipeline.last_run_summary = json.dumps(payload, default=str)[:4096]
-        except Exception:
-            pass
+        except (AttributeError, TypeError, ValueError) as exc:
+            logger.debug("Could not record pipeline summary: %s", exc)
 
 
 def dahlia_status(character_name: str | None = None) -> dict[str, Any]:
@@ -73,10 +76,13 @@ def verify_scene_state(character_name: str | None = None) -> dict[str, Any]:
     if head_obj is not None:
         mod_names = [m.name for m in head_obj.modifiers]
         metrics["head_modifiers"] = mod_names
-        if "FMT_MicroSculpt" in mod_names and "Armature" in mod_names:
-            if mod_names.index("FMT_MicroSculpt") > mod_names.index("Armature"):
-                issues.append("FMT_MicroSculpt is ordered after Armature; expressions may mis-deform")
-                auto_fixable.append("reorder_fmt_micro_sculpt")
+        if (
+            "FMT_MicroSculpt" in mod_names
+            and "Armature" in mod_names
+            and mod_names.index("FMT_MicroSculpt") > mod_names.index("Armature")
+        ):
+            issues.append("FMT_MicroSculpt is ordered after Armature; expressions may mis-deform")
+            auto_fixable.append("reorder_fmt_micro_sculpt")
 
     head_mat = bpy.data.materials.get(f"{char}_head_shader")
     metrics["has_head_shader"] = head_mat is not None
@@ -134,8 +140,8 @@ def auto_heal_scene(character_name: str | None = None) -> dict[str, Any]:
         try:
             bpy.ops.character_dna.force_evaluate("EXEC_DEFAULT")
             healed.append("force_evaluate_dna")
-        except Exception:
-            pass
+        except (RuntimeError, AttributeError) as exc:
+            logger.debug("character_dna.force_evaluate skipped: %s", exc)
 
     post_check = verify_scene_state(char)
     result = {
@@ -191,8 +197,12 @@ def _run_stage2_micro_tuning(scene: bpy.types.Scene, kwargs: dict[str, Any]) -> 
             bundle_dir = str(cand)
 
     run_solver = bool(kwargs.get("run_solver", False))
-    if run_solver or not bundle_dir or not (Path(bpy.path.abspath(str(bundle_dir))) / "TuningBundleManifest.json").is_file():
-        py_exe = resolve_pytorch_python(kwargs.get("pytorch_python_exe") or dp.pytorch_python_exe or fmt.pytorch_python_exe or None)
+    manifest_missing = (
+        not bundle_dir or not (Path(bpy.path.abspath(str(bundle_dir))) / "TuningBundleManifest.json").is_file()
+    )
+    if run_solver or manifest_missing:
+        py_pref = kwargs.get("pytorch_python_exe") or dp.pytorch_python_exe or fmt.pytorch_python_exe or None
+        py_exe = resolve_pytorch_python(py_pref)
         if py_exe is None:
             return {
                 "ok": False,
@@ -234,7 +244,10 @@ def _run_stage4_im2haircut(scene: bpy.types.Scene, kwargs: dict[str, Any]) -> di
 
     ref_img = kwargs.get("hair_reference_image") or dp.hair_reference_image or i2h.reference_image_path
     run_solver = bool(kwargs.get("run_solver", False))
-    if run_solver or not bundle_dir or not (Path(bpy.path.abspath(str(bundle_dir))) / "GroomBundleManifest.json").is_file():
+    groom_missing = (
+        not bundle_dir or not (Path(bpy.path.abspath(str(bundle_dir))) / "GroomBundleManifest.json").is_file()
+    )
+    if run_solver or groom_missing:
         if not ref_img or not Path(bpy.path.abspath(str(ref_img))).is_file():
             return {
                 "ok": False,
@@ -243,7 +256,8 @@ def _run_stage4_im2haircut(scene: bpy.types.Scene, kwargs: dict[str, Any]) -> di
                 "error": "No GroomBundleManifest.json and no valid reference hair image supplied.",
                 "recovery_hint": "Set `hair_reference_image` or `groom_bundle_dir`.",
             }
-        py_exe = resolve_pytorch_python(kwargs.get("pytorch_python_exe") or dp.pytorch_python_exe or i2h.pytorch_python_exe or None)
+        py_pref = kwargs.get("pytorch_python_exe") or dp.pytorch_python_exe or i2h.pytorch_python_exe or None
+        py_exe = resolve_pytorch_python(py_pref)
         if py_exe is None:
             return {
                 "ok": False,

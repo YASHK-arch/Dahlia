@@ -1,0 +1,48 @@
+name: Feature Request
+description: Propose a new capability, shader/physics enhancement, or future pipeline node implementation.
+title: "[Feature]: "
+labels: ["type: feature", "status: triage"]
+body:
+  - type: dropdown
+    id: target_stage
+    attributes:
+      label: Target Pipeline Stage / Area
+      options:
+        - "Stage 0: Auto-Solve + Deep RL Likeness (Stub -> Implementation)"
+        - "Stage 1: Character Assembly"
+        - "Stage 2: Facial Micro-Tuning"
+        - "Stage 3: Clothing & Hard-Surface (FashionCraft / Hunyuan3D-2 / Asset Search)"
+        - "Stage 4 / 4B: Im2Haircut & Hybrid Groom"
+        - "Stage 5: Expression Micro-Details & MCP Verification"
+        - "Agent-MCP Orchestration (`dahlia_mcp`)"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What workflow bottleneck or manual MCP step does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the operator, neural engine, or MCP hook you would like to add.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Have you considered existing Blender tools, Poly Haven/Sketchfab assets, or MCP scripts?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add references, papers, or design notes (e.g., sections from `docs/dahlia_report.txt`).

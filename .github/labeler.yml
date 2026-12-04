@@ -1,0 +1,27 @@
+"area: combined-layer":
+  - changed-files:
+      - any-glob-to-any-file: ["combined_layer/*"]
+
+"area: assembly":
+  - changed-files:
+      - any-glob-to-any-file: ["combined_layer/modules/character_assembly/**"]
+
+"area: facial-tuning":
+  - changed-files:
+      - any-glob-to-any-file: ["combined_layer/modules/facial_micro_tuning/**", "engines/facial_micro_tuning/**"]
+
+"area: im2haircut":
+  - changed-files:
+      - any-glob-to-any-file: ["combined_layer/modules/im2haircut_metahuman/**", "engines/im2haircut_metahuman/**"]
+
+"area: mcp-pipeline":
+  - changed-files:
+      - any-glob-to-any-file: ["combined_layer/pipeline_orchestrator/**", "combined_layer/bridge/**", "pipeline/**", "engines/future_stubs/**"]
+
+"area: docs":
+  - changed-files:
+      - any-glob-to-any-file: ["*.md", "docs/**", "pipeline/specs/**"]
+
+"area: ci/cd":
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "scripts/**", "pyproject.toml"]

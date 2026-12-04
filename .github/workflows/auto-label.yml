@@ -1,0 +1,98 @@
+name: Auto-Label PRs and Issues
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label-pr-files-and-size:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label PR by changed paths
+        uses: actions/labeler@v5
+        with:
+          repo-token: "${{ secrets.GITHUB_TOKEN }}"
+          configuration-path: .github/labeler.yml
+
+      - name: Label PR size
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const totalChanges = (pr.additions || 0) + (pr.deletions || 0);
+            let sizeLabel = 'size: XL';
+            if (totalChanges < 25) sizeLabel = 'size: XS';
+            else if (totalChanges < 100) sizeLabel = 'size: S';
+            else if (totalChanges < 400) sizeLabel = 'size: M';
+            else if (totalChanges < 1000) sizeLabel = 'size: L';
+
+            const existingSize = (pr.labels || [])
+              .map(l => l.name)
+              .filter(n => n.startsWith('size:') && n !== sizeLabel);
+
+            for (const oldLabel of existingSize) {
+              await github.rest.issues.removeLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                name: oldLabel,
+              }).catch(() => {});
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              labels: [sizeLabel],
+            });
+
+  label-issue-keywords:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Detect issue type and area from title/body
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const text = `${issue.title || ''}\n${issue.body || ''}`.toLowerCase();
+            const labelsToAdd = new Set();
+
+            if (text.includes('[bug]') || text.includes('traceback') || text.includes('error')) {
+              labelsToAdd.add('type: bug');
+            }
+            if (text.includes('[feature]') || text.includes('proposed solution')) {
+              labelsToAdd.add('type: feature');
+            }
+            if (text.includes('[docs]') || text.includes('readme') || text.includes('documentation')) {
+              labelsToAdd.add('type: docs');
+            }
+            if (text.includes('character_assembly') || text.includes('character assembly') || text.includes('manifest')) {
+              labelsToAdd.add('area: assembly');
+            }
+            if (text.includes('micro-tuning') || text.includes('fmt_core') || text.includes('multires')) {
+              labelsToAdd.add('area: facial-tuning');
+            }
+            if (text.includes('im2haircut') || text.includes('ponytail') || text.includes('groom')) {
+              labelsToAdd.add('area: im2haircut');
+            }
+            if (text.includes('dahlia_mcp') || text.includes('mcp') || text.includes('stub')) {
+              labelsToAdd.add('area: mcp-pipeline');
+            }
+
+            if (labelsToAdd.size > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: Array.from(labelsToAdd),
+              });
+            }

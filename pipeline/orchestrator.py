@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from engines.future_stubs import ALL_FUTURE_NODES
+
 from .config import find_pytorch_python, get_repo_root
 
 
@@ -32,7 +33,7 @@ class DahliaPipelineOrchestrator:
         ]
         for script_name, extra_args in steps:
             cmd = [str(self.pytorch_python), str(scripts_dir / script_name), *extra_args]
-            proc = subprocess.run(cmd, capture_output=True, text=True)
+            proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
             if proc.returncode != 0:
                 return {
                     "ok": False,
@@ -73,7 +74,7 @@ class DahliaPipelineOrchestrator:
             "--iters",
             str(iters),
         ]
-        proc = subprocess.run(cmd, capture_output=True, text=True)
+        proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
         if proc.returncode != 0:
             return {"ok": False, "failed_script": script.name, "stderr": proc.stderr[-1000:]}
         return {

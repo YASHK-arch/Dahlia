@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import json
+from typing import ClassVar
+
 import bpy
 from bpy.props import StringProperty
 from bpy.types import Operator, Panel
 
 from ..bridge.dependency_manager import check_environment
 from .mcp_automation import auto_heal_scene, dahlia_status, run_pipeline, run_stage
-from .registry import PIPELINE_STAGES, STAGE_MAP
+from .registry import PIPELINE_STAGES
 from .stubs import execute_stub_node
 
 
@@ -37,7 +39,7 @@ class DAHLIA_OT_run_stage(Operator):
     bl_idname = "dahlia.run_stage"
     bl_label = "Run Pipeline Stage"
     bl_description = "Execute a single Dahlia pipeline stage (or inspect a future stub node safely)"
-    bl_options = {"REGISTER", "UNDO"}
+    bl_options: ClassVar[set[str]] = {"REGISTER", "UNDO"}
 
     stage_id: StringProperty(name="Stage ID", default="stage1_character_assembly")
 
@@ -57,13 +59,14 @@ class DAHLIA_OT_run_automated_pipeline(Operator):
     bl_idname = "dahlia.run_automated_pipeline"
     bl_label = "Run Automated Pipeline"
     bl_description = "Execute implemented pipeline stages in sequence with automatic scene verification"
-    bl_options = {"REGISTER", "UNDO"}
+    bl_options: ClassVar[set[str]] = {"REGISTER", "UNDO"}
 
     def execute(self, context: bpy.types.Context) -> set[str]:
         res = run_pipeline(include_future_stubs=False, stop_on_error=True)
         if not res.get("ok"):
             last = res["results"][-1] if res["results"] else {}
-            self.report({"ERROR"}, f"Pipeline stopped at {last.get('stage_id')}: {last.get('error', last.get('status'))}")
+            err_detail = last.get("error", last.get("status"))
+            self.report({"ERROR"}, f"Pipeline stopped at {last.get('stage_id')}: {err_detail}")
             return {"CANCELLED"}
         self.report({"INFO"}, f"Executed {len(res['executed_stages'])} stages cleanly.")
         return {"FINISHED"}
@@ -73,7 +76,7 @@ class DAHLIA_OT_verify_and_heal(Operator):
     bl_idname = "dahlia.verify_and_heal"
     bl_label = "Verify & Auto-Heal Scene"
     bl_description = "Check modifier order, unit scale, camera, and RigLogic drivers and fix recoverable issues"
-    bl_options = {"REGISTER", "UNDO"}
+    bl_options: ClassVar[set[str]] = {"REGISTER", "UNDO"}
 
     def execute(self, context: bpy.types.Context) -> set[str]:
         char = context.scene.dahlia_pipeline.character_name if context.scene else None
@@ -121,8 +124,9 @@ class DAHLIA_PT_pipeline_main(BaseDahliaPanel):
 
         box = layout.box()
         box.label(text="Environment & Dependencies", icon="TOOL_SETTINGS")
+        dna_status = f"Ready ({env['character_dna_version']})" if env["character_dna_available"] else "Not Enabled"
         box.label(
-            text=f"Character DNA: {'Ready (' + str(env['character_dna_version']) + ')' if env['character_dna_available'] else 'Not Enabled'}",
+            text=f"Character DNA: {dna_status}",
             icon="CHECKMARK" if env["character_dna_available"] else "ERROR",
         )
         box.label(
@@ -186,7 +190,7 @@ class DAHLIA_PT_future_stubs(BaseDahliaPanel):
     bl_label = "Planned Future Nodes (Stubs)"
     bl_idname = "DAHLIA_PT_future_stubs"
     bl_order = 20
-    bl_options = {"DEFAULT_CLOSED"}
+    bl_options: ClassVar[set[str]] = {"DEFAULT_CLOSED"}
 
     def draw(self, context: bpy.types.Context) -> None:
         layout = self.layout

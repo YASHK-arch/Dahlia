@@ -101,9 +101,15 @@ def check_blender_headless() -> None:
         "stub = mcp['run_stage']('stage3b_fashioncraft_garment'); "
         "assert stub['safe_noop'] is True and stub['status'] == 'NOT_IMPLEMENTED_STUB'; "
         "combined_layer.unregister(); "
-        "print('BLENDER_VERIFY_OK', json.dumps({'env_ok': st['environment']['repo_root_valid'], 'stages': len(st['stages'])}))"
+        "print('BLENDER_VERIFY_OK', "
+        "json.dumps({'env_ok': st['environment']['repo_root_valid'], 'stages': len(st['stages'])}))"
     )
-    proc = subprocess.run([str(blender_exe), "--background", "--factory-startup", "--python-expr", expr], capture_output=True, text=True)
+    proc = subprocess.run(
+        [str(blender_exe), "--background", "--factory-startup", "--python-expr", expr],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
     if proc.returncode != 0 or "BLENDER_VERIFY_OK" not in proc.stdout:
         raise RuntimeError(f"Blender headless verification failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
     for line in proc.stdout.splitlines():

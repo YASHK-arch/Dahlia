@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 
 def build_combined_extension(out_name: str = "dahlia_studio-1.0.0.zip") -> Path:

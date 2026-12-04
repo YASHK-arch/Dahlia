@@ -1,0 +1,65 @@
+name: Issue Management & Quality Control
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  quality-check-new-issue:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check issue completeness and triage status
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = (issue.body || '').trim();
+            if (body.length < 25) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: [
+                  'Thanks for opening this issue! To help us reproduce and resolve it quickly, please expand the description with:',
+                  '- Your OS, Blender version, and Character DNA version',
+                  '- Minimal steps to reproduce or relevant logs',
+                  '',
+                  'See [SUPPORT.md](https://github.com/YASHK-arch/Dahlia/blob/main/SUPPORT.md) for common troubleshooting tips.',
+                ].join('\n'),
+              });
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: ['status: triage'],
+              });
+            }
+
+  stale-and-lock:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark and close stale issues/PRs
+        uses: actions/stale@v9
+        with:
+          days-before-issue-stale: 45
+          days-before-issue-close: 14
+          days-before-pr-stale: 45
+          days-before-pr-close: 14
+          stale-issue-label: "status: stale"
+          stale-pr-label: "status: stale"
+          exempt-issue-labels: "priority: critical,priority: high,good first issue,help wanted"
+          exempt-pr-labels: "priority: critical,priority: high"
+          stale-issue-message: "This issue has had no activity for 45 days. Please comment if it is still reproducible on the latest `main`."
+          close-issue-message: "Closing due to inactivity. Feel free to reopen with updated reproduction details on Blender 5.2+."
+          stale-pr-message: "This PR has had no activity for 45 days. Please rebase or update if it is still active."
+          close-pr-message: "Closing stale PR due to inactivity."
+          operations-per-run: 50

@@ -1,0 +1,13 @@
+title: "[General]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open community discussion for MetaHuman workflows, Blender 5.2+ look-dev, and neural rendering research.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Discussion Topic
+      description: Share thoughts, benchmarks, or workflow tips with the community.
+    validations:
+      required: true

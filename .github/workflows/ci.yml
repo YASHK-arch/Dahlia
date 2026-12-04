@@ -1,0 +1,46 @@
+name: CI & Extension Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-package:
+    name: Build & Verify Dahlia Studio Extension
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pillow ruff
+
+      - name: Package combined Blender extension
+        run: python scripts/package_combined_plugin.py
+
+      - name: Verify syntax, future stubs, and archive integrity
+        run: python scripts/verify_combined_plugin.py
+
+      - name: Lint pipeline, bridge, and packaging scripts
+        run: ruff check combined_layer/bridge combined_layer/pipeline_orchestrator engines/future_stubs pipeline scripts
+
+      - name: Upload built extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahlia_studio-extension
+          path: dist/dahlia_studio-1.0.0.zip
+          retention-days: 14

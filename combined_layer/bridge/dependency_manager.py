@@ -10,7 +10,6 @@ from typing import Any
 
 import bpy
 
-
 _MARKER_CONFIG_FILE = Path.home() / ".dahlia_repo_root"
 
 
@@ -30,7 +29,7 @@ def resolve_repo_root(preferred: str | Path | None = None) -> Path:
 
     scene = getattr(bpy.context, "scene", None)
     if scene is not None and hasattr(scene, "dahlia_pipeline"):
-        dp = getattr(scene, "dahlia_pipeline")
+        dp = scene.dahlia_pipeline
         if getattr(dp, "repo_root", ""):
             candidates.append(Path(bpy.path.abspath(dp.repo_root)))
 
@@ -147,7 +146,11 @@ def detect_legacy_module_conflicts() -> list[str]:
             conflicts.append(mod_key)
             continue
         for loaded_name in sys.modules:
-            if loaded_name.endswith(f".{mod_key}") and "dahlia_studio" not in loaded_name and "combined_layer" not in loaded_name:
+            if (
+                loaded_name.endswith(f".{mod_key}")
+                and "dahlia_studio" not in loaded_name
+                and "combined_layer" not in loaded_name
+            ):
                 conflicts.append(mod_key)
                 break
     return sorted(set(conflicts))
@@ -183,8 +186,12 @@ def check_environment(scene: bpy.types.Scene | None = None) -> dict[str, Any]:
         "pytorch_python": str(py_exe) if py_exe else None,
         "pytorch_available": py_exe is not None,
         "engines": {
-            "facial_micro_tuning": (repo_root / "engines" / "facial_micro_tuning" / "scripts" / "03_run_inverse_tuning.py").is_file(),
-            "im2haircut_metahuman": (repo_root / "engines" / "im2haircut_metahuman" / "scripts" / "02_reconstruct_ponytail_groom.py").is_file(),
+            "facial_micro_tuning": (
+                repo_root / "engines" / "facial_micro_tuning" / "scripts" / "03_run_inverse_tuning.py"
+            ).is_file(),
+            "im2haircut_metahuman": (
+                repo_root / "engines" / "im2haircut_metahuman" / "scripts" / "02_reconstruct_ponytail_groom.py"
+            ).is_file(),
             "hunyuan3d_2_local": (ext_dir / "Hunyuan3D-2").is_dir(),
             "fashioncraft_local": (ext_dir / "fashioncraft").is_dir(),
             "cloth2tex_local": (ext_dir / "Cloth2Tex").is_dir(),
