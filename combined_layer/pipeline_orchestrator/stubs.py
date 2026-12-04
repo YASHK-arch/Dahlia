@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from .registry import STAGE_MAP
-
 
 StubHook = Callable[[dict[str, Any]], dict[str, Any]]
 _REGISTERED_HOOKS: dict[str, StubHook] = {}
