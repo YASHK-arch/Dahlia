@@ -10,11 +10,11 @@
 [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/YASHK-arch/Dahlia)](https://github.com/YASHK-arch/Dahlia/pulls)
 [![Contributors](https://img.shields.io/github/contributors/YASHK-arch/Dahlia)](https://github.com/YASHK-arch/Dahlia/graphs/contributors)
 
-- **ArtStation Showcase:** https://www.artstation.com/artwork/o0988O
+- **ArtStation Showcase (Dahlia, Prognostic):** https://www.artstation.com/artwork/o0988O
 - **Research Report:** [Dahlia_Lifelike_Reconstruction_Research_Report.pdf](Dahlia_Lifelike_Reconstruction_Research_Report.pdf)
 
 <p align="center">
-  <img src="docs/images/dahlia_artstation_cover.png" alt="Dahlia Showcase Cover" width="90%">
+  <img src="docs/images/artstation_github_repo_cover.png" alt="Dahlia Engine Cover — ArtStation Showcase" width="100%">
 </p>
 
 ---
@@ -22,7 +22,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Visual Results](#visual-results)
+- [Visual Results (ArtStation — Dahlia, Prognostic)](#visual-results-artstation--dahlia-prognostic)
 - [Quick Start (< 5 Minutes)](#quick-start--5-minutes)
 - [Detailed Installation & Prerequisites](#detailed-installation--prerequisites)
 - [Usage Examples & Agent-MCP Automation](#usage-examples--agent-mcp-automation)
@@ -38,30 +38,48 @@
 
 ## Overview
 
-Dahlia consolidates a complete MetaHuman-to-Blender lifelike reconstruction stack into a **single research repository** and a **single unified Blender 5.2+ extension (`dahlia_studio`)** inside [`combined_layer/`](combined_layer/).
+**Dahlia** consolidates an end-to-end MetaHuman-to-Blender lifelike character reconstruction pipeline into a **single research repository** and a **single installable Blender 5.2+ extension (`dahlia_studio`)** inside [`combined_layer/`](combined_layer/).
 
-Instead of installing separate addons and issuing dozens of manual Blender MCP prompts, Dahlia unifies:
+Instead of managing fragmented addons and issuing dozens of ad-hoc Blender MCP prompts manually, Dahlia unifies:
 
 1. **Combined Blender Modules (`combined_layer/modules/`)**: Bundles **Character Assembly**, **Facial Micro-Tuning**, and **Im2Haircut to MetaHuman** into one extension archive while preserving all operators (`character_assembly.*`, `fmt.*`, `i2h.*`) and scene properties, bridging cleanly to **Character DNA (`OpenRigLogic`)**.
-2. **Agent-MCP Pipeline Orchestrator (`combined_layer/pipeline_orchestrator/` + `pipeline/`)**: Registers `bpy.app.driver_namespace["dahlia_mcp"]` so an AI agent connected via Blender MCP can inspect readiness, run stages sequentially, verify modifier order and bindings, auto-heal common scene errors, pause at human feedback gates, and script custom fallbacks.
+2. **Agent-MCP Pipeline Orchestrator (`combined_layer/pipeline_orchestrator/` + `pipeline/`)**: Exposes `bpy.app.driver_namespace["dahlia_mcp"]` so an AI agent connected via Blender MCP can inspect environment readiness, execute stages sequentially, verify modifier order and UV bindings, auto-heal common scene errors, pause at human approval gates, and script custom fallbacks.
 3. **CUDA Neural Engines (`engines/`)**: Multi-view differentiable facial inverse rendering + 4K biophysical PBR synthesis (`fmt_core`) and single-view Gabor + differentiable hair strand reconstruction (`i2h_metahuman`).
-4. **Future Bland Stub Nodes (`engines/future_stubs/`, `pipeline_orchestrator/stubs.py`)**: Non-breaking DAG placeholders for planned engines in [`docs/dahlia_report.txt`](docs/dahlia_report.txt) (Deep RL head auto-solve, FashionCraft garment sim, Hunyuan3D-2 hard-surface props, Sketchfab/Z-Emotion search, pre-drape preview gates, hybrid groom editing, and expression QA loops).
+4. **Non-Breaking Future Bland Nodes (`engines/future_stubs/`, `pipeline_orchestrator/stubs.py`)**: Clean DAG placeholder contracts for planned engines from [`docs/dahlia_report.txt`](docs/dahlia_report.txt) (Deep RL head auto-solve, FashionCraft garment simulation, Hunyuan3D-2 hard-surface props, Sketchfab/Z-Emotion free asset search, pre-drape visual approval gates, hybrid groom editing, and expression QA loops).
 
 ---
 
-## Visual Results
+## Visual Results (ArtStation — *Dahlia, Prognostic*)
 
-| Assembled MetaHuman (Studio Look-Dev) | OpenRigLogic Expression + XPBD Hair | Im2Haircut Ponytail Groom |
+All renders, viewport captures, and turntables below are from the **[ArtStation — Dahlia, Prognostic](https://www.artstation.com/artwork/o0988O)** showcase.
+
+### Hero Renders & Expressions
+
+| Final Hero Render (Wink, Camera & Drink Props) | Mood & Smile Look-Dev | Im2Haircut Ponytail Groom Variant |
 | :---: | :---: | :---: |
-| ![Dahlia Assembled](docs/images/dahlia_assembled_render.png) | ![Dahlia Expression](docs/images/dahlia_expression_venice_render.png) | ![Dahlia Ponytail](docs/images/dahlia_ponytail.png) |
+| <img src="docs/images/resized/dahlia_best.png" alt="Dahlia Final Hero Render" width="100%"><br><sub>[Full-Res PNG](docs/images/dahlia_best.png)</sub> | <img src="docs/images/mood.png" alt="Dahlia Mood & Smile Render" width="100%"> | <img src="docs/images/resized/dahlia_ponytail.png" alt="Dahlia Im2Haircut Ponytail Variant" width="100%"><br><sub>[Full-Res PNG](docs/images/dahlia_ponytail.png)</sub> |
 
-| 3-Way Likeness Comparison | Side Profile Harmony | 1.54M-Vert Multires Clay Sculpt |
+### Full-Body Turnaround Strip
+
+<p align="center">
+  <img src="docs/images/dahlia_full_body_strip.png" alt="Dahlia Full-Body 4-View Turnaround Strip" width="100%">
+</p>
+
+### Facial Micro-Tuning, Physical Multires Sculpt & Viewport Overlays
+
+| Stage 2 4K Biophysical PBR & Eye Shader | 1.54M-Vert Level-3 Multires Clay Sculpt | Tuned Cranial & Nasolabial Profile |
 | :---: | :---: | :---: |
-| ![3-Way Bald Comparison](docs/images/sbs_bald_three_way_v4.png) | ![Profile Comparison](docs/images/sbs_profile_comparison_v4.png) | ![Clay Sculpt Comparison](docs/images/sbs_sculpt_clay_before_after_v4.png) |
+| <img src="docs/images/exp_A_current.png" alt="Facial Micro-Tuning 4K PBR Portrait" width="100%"> | <img src="docs/images/06_clay_after_sculpt.png" alt="Level-3 Multires Physical Clay Sculpt" width="100%"> | <img src="docs/images/02_after_tuned_bald_right_profile.png" alt="Tuned Bald Right Profile" width="100%"> |
 
-| Groom Before / After | Full-Body Strip |
+| Blender Workbench Rig & Groom Overlays | Sculpt Viewport Close-Up (MatCap + Hair Curves) |
 | :---: | :---: |
-| ![Groom Before After](docs/images/sbs_groom_before_after_v4.png) | ![Full Body Strip](docs/images/dahlia_full_body_strip.png) |
+| <img src="docs/images/resized/dahlia_workbench_overlays.png" alt="Blender Workbench Rig and Groom Overlays" width="100%"><br><sub>[Full-Res PNG](docs/images/dahlia_workbench_overlays.png)</sub> | <img src="docs/images/ss.png" alt="Blender MatCap Micro-Pore and Strand Close-Up" width="100%"> |
+
+### Turntable Videos
+
+| Still-Camera Portrait Turntable | Full-Body Cycles Turntable | MatCap Sculpt & Topology Turntable |
+| :---: | :---: | :---: |
+| [Watch `dahlia_turntable_still_cam.mp4`](docs/images/dahlia_turntable_still_cam.mp4) *(9.34 MB)* | [Watch `dahlia_turntable_full_body.mp4`](docs/images/dahlia_turntable_full_body.mp4) *(3.85 MB)* | [Watch `dahlia_turntable_matcap.mp4`](docs/images/dahlia_turntable_matcap.mp4) *(7.89 MB)* |
 
 ---
 
@@ -93,13 +111,13 @@ python scripts/verify_combined_plugin.py
 | **Blender** | `5.2.0` or newer | Required for Blender 5.2 XPBD Hair Dynamics and extension manifest schema |
 | **Character DNA** | Installed & enabled | Provides native `OpenRigLogic` C++ bindings (free edition from Poly Hammer works) |
 | **Python (Tooling)** | `>= 3.11` | Used for packaging (`scripts/package_combined_plugin.py`) and verification |
-| **CUDA PyTorch Env** | PyTorch, OpenCV, `face-alignment`, SciPy, Pillow | Optional for Stage 1 UI, **required** for Stage 2 & Stage 4 neural solvers |
+| **CUDA PyTorch Env** | PyTorch, OpenCV, `face-alignment`, SciPy, Pillow | Optional for Stage 1 UI; **required** for Stage 2 & Stage 4 neural solvers |
 
 ### Upgrading from Separate Addons
 
 If you previously installed `character_assembly`, `facial_micro_tuning`, or `im2haircut_metahuman` individually in Blender:
 1. Disable or uninstall those three standalone extensions in **Edit > Preferences > Get Extensions** to prevent duplicate sidebar tabs.
-2. Install `dist/dahlia_studio-1.0.0.zip` — all tabs (`Dahlia Pipeline`, `Character Assembly`, `Facial Micro-Tuning`, `Im2Haircut`) are managed by one extension.
+2. Install `dist/dahlia_studio-1.0.0.zip` — all four tabs (**Dahlia Pipeline**, **Character Assembly**, **Facial Micro-Tuning**, **Im2Haircut**) are managed by one extension.
 
 ### Configuring Local Neural Engines (`external_engines/` & `outputs/`)
 
@@ -145,12 +163,11 @@ print(json.dumps(mcp["heal"](), indent=2, default=str))
 ### 2. External Python Pipeline Runner
 
 ```python
-from pathlib import Path
 from pipeline import DahliaPipelineOrchestrator
 
 orch = DahliaPipelineOrchestrator()
 
-# Query a planned future stub node safely without side effects
+# Query a planned future stub node safely without mutating the scene
 stub_result = orch.run_future_stub("stage3b_fashioncraft_garment", {"garment_crops": ["robe.png"]})
 print(stub_result["status"], stub_result["message"])
 ```
@@ -177,6 +194,10 @@ flowchart LR
     Agent --> Verify["verify() & auto_heal() + Visual QA"]
     Verify --> Gate["Human Feedback / Approval Gate"]
 ```
+
+1. **Repo Plugins → Workspace Capabilities**: Installing `dist/dahlia_studio-1.0.0.zip` registers all four sidebar tabs and all operators (`character_assembly.*`, `fmt.*`, `i2h.*`, `dahlia.*`).
+2. **Agent via MCP → Automated Execution & Error Recovery**: An MCP agent calls `dahlia_mcp` to execute stages, validate modifier ordering (`FMT_MicroSculpt` before `Armature`), inspect camera/UV bindings, and visually verify renders via `look`.
+3. **Human Feedback & Custom Fallbacks**: At approval gates (`human_gate=True`), the agent pauses for feedback and falls back to custom MCP scripting for capabilities not yet automated by plugins.
 
 ---
 
@@ -205,7 +226,7 @@ Track active milestones and upcoming engine integrations on **[GitHub Projects (
 ```text
 Dahlia/
 ├── .github/                         # Issue/PR/Discussion templates, CI, Dependabot & automation
-├── README.md                        # Project overview & quick start
+├── README.md                        # Project overview, ArtStation gallery & quick start
 ├── CONTRIBUTING.md                  # Contribution workflow, coding standards & verification
 ├── CODE_OF_CONDUCT.md               # Community standards & enforcement
 ├── SECURITY.md                      # Security policy & vulnerability disclosure
@@ -226,7 +247,7 @@ Dahlia/
 │   └── future_stubs/                # Python-side bland node contracts for Stage 0/3/4B/5
 ├── pipeline/                        # External orchestrator & Blender MCP protocol helpers
 ├── scripts/                         # Extension packager & verification runner
-├── docs/                            # Architecture docs, design notes, and showcase renders
+├── docs/                            # Architecture docs, design notes, and ArtStation media
 ├── external_engines/                # Local-only (gitignored): Hunyuan3D-2, Cloth2Tex, character-dna-addon
 └── outputs/                         # Local-only (gitignored): generated tuning/groom bundles
 ```

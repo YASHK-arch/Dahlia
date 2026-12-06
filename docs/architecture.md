@@ -14,14 +14,15 @@ In the consolidated repository:
 
 - **Mood & Studio Look-Dev:**
   ![Dahlia Mood](images/mood.png)
-- **Before vs. After Facial Micro-Tuning (Bald Front / Profile / Hair):**
-  ![Before Vanilla](images/00_before_vanilla_bald_front.png)
+- **Facial Micro-Tuning (4K PBR Portrait / Tuned Profile / Hair Variant):**
+  ![Facial Micro-Tuning Portrait](images/exp_A_current.png)
   ![After Tuned Front](images/01_after_tuned_bald_front.png)
   ![After Tuned Profile](images/02_after_tuned_bald_right_profile.png)
   ![After Tuned With Hair](images/03_after_tuned_with_hair_front.png)
 - **Physical Level-3 Multires Sculpt & Workbench Overlays:**
   ![Clay After Sculpt](images/06_clay_after_sculpt.png)
-  ![Workbench Overlays](images/dahlia_workbench_overlays.png)
+  ![Workbench Overlays](images/resized/dahlia_workbench_overlays.png)
+  ![MatCap Viewport Close-Up](images/ss.png)
 
 ## 3. Extending Future Stub Nodes
 
