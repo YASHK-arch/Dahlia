@@ -38,14 +38,15 @@
 
 ## Overview
 
-**Dahlia** consolidates an end-to-end MetaHuman-to-Blender lifelike character reconstruction pipeline into a **single research repository** and a **single installable Blender 5.2+ extension (`dahlia_studio`)** inside [`combined_layer/`](combined_layer/).
+**Dahlia** is an open research pipeline for reconstructing **lifelike, animation-ready MetaHuman characters** from reference imagery inside **Blender 5.2+** — bridging Unreal Engine's **OpenRigLogic** DNA rigs, **CUDA differentiable inverse rendering**, **strand-level neural hair reconstruction**, and **Agent-MCP automation**.
 
-Instead of managing fragmented addons and issuing dozens of ad-hoc Blender MCP prompts manually, Dahlia unifies:
+Building a pseudo-realistic character like *Dahlia* typically breaks across fragmented tools: exporting from Unreal strips micro-sculpt detail and physics, single-shot 3D generators hallucinate clothing topology and muddy textures, and manual look-dev requires dozens of repetitive adjustments. Dahlia solves this by pairing specialized local engines with an agent-controlled Blender workspace:
 
-1. **Combined Blender Modules (`combined_layer/modules/`)**: Bundles **Character Assembly**, **Facial Micro-Tuning**, and **Im2Haircut to MetaHuman** into one extension archive while preserving all operators (`character_assembly.*`, `fmt.*`, `i2h.*`) and scene properties, bridging cleanly to **Character DNA (`OpenRigLogic`)**.
-2. **Agent-MCP Pipeline Orchestrator (`combined_layer/pipeline_orchestrator/` + `pipeline/`)**: Exposes `bpy.app.driver_namespace["dahlia_mcp"]` so an AI agent connected via Blender MCP can inspect environment readiness, execute stages sequentially, verify modifier order and UV bindings, auto-heal common scene errors, pause at human approval gates, and script custom fallbacks.
-3. **CUDA Neural Engines (`engines/`)**: Multi-view differentiable facial inverse rendering + 4K biophysical PBR synthesis (`fmt_core`) and single-view Gabor + differentiable hair strand reconstruction (`i2h_metahuman`).
-4. **Non-Breaking Future Bland Nodes (`engines/future_stubs/`, `pipeline_orchestrator/stubs.py`)**: Clean DAG placeholder contracts for planned engines from [`docs/dahlia_report.txt`](docs/dahlia_report.txt) (Deep RL head auto-solve, FashionCraft garment simulation, Hunyuan3D-2 hard-surface props, Sketchfab/Z-Emotion free asset search, pre-drape visual approval gates, hybrid groom editing, and expression QA loops).
+- **Full-Fidelity MetaHuman Assembly (`Stage 1`)**: Rebuilds complete `.manifest` exports over **Character DNA** with live OpenRigLogic wrinkle maps, Alembic grooms mapped to Blender 5.2 **XPBD Hair Dynamics**, cloth skin-culling masks, multi-layered PBR skin/eye/teeth shaders, and Poly Haven studio lighting.
+- **Multi-View Differentiable Facial Micro-Tuning (`Stage 2`)**: Uses a CUDA differentiable renderer and 68-point 3D FAN landmarks to optimize resting FaceBoard mood and rest-space $\Delta V$ (locked at the neck seam), baking vertical lip sulci and micro-pores into a **1.54M-vertex Level-3 Multires** physical sculpt alongside **4K biophysical PBR & eye maps**.
+- **Single-View Neural Hair Grooming (`Stage 4`)**: Adapts **Im2Haircut** (`180`-angle Gabor orientation + differentiable strand optimization) directly onto active MetaHuman `DiffuseUV` scalp domes as native `CURVES` with root-to-tip taper and XPBD ponytail physics.
+- **Plugin-Backed Agent-MCP Loop (`combined_layer` + `dahlia_mcp`)**: Packages every working module into one installable Blender extension (`dahlia_studio`) and exposes `dahlia_mcp` so an AI agent via Blender MCP can run stages, verify modifier/rig integrity, auto-heal errors, pause at human visual feedback gates, and script custom refinements (posing, props, micro-expressions) where automated solvers stop.
+- **Extensible Multi-Engine Roadmap (`engines/future_stubs/`)**: Reserves non-breaking stub nodes for upcoming engines documented in [`docs/dahlia_report.txt`](docs/dahlia_report.txt) — Deep RL head auto-solve, FashionCraft garment assembly, Hunyuan3D-2 hard-surface prop refinement, Sketchfab/Z-Emotion free asset lookup, pre-drape image approval gates, hybrid groom editing, and expression QA loops.
 
 ---
 
@@ -55,9 +56,28 @@ All renders, viewport captures, and turntables below are from the **[ArtStation 
 
 ### Hero Renders & Expressions
 
-| Final Hero Render (Wink, Camera & Drink Props) | Mood & Smile Look-Dev | Im2Haircut Ponytail Groom Variant |
-| :---: | :---: | :---: |
-| <img src="docs/images/resized/dahlia_best.png" alt="Dahlia Final Hero Render" width="100%"><br><sub>[Full-Res PNG](docs/images/dahlia_best.png)</sub> | <img src="docs/images/mood.png" alt="Dahlia Mood & Smile Render" width="100%"> | <img src="docs/images/resized/dahlia_ponytail.png" alt="Dahlia Im2Haircut Ponytail Variant" width="100%"><br><sub>[Full-Res PNG](docs/images/dahlia_ponytail.png)</sub> |
+#### Im2Haircut Ponytail Groom Variant
+
+<p align="center">
+  <img src="docs/images/resized/dahlia_ponytail.png" alt="Dahlia Im2Haircut Ponytail Variant" width="75%"><br>
+  <sub><a href="docs/images/dahlia_ponytail.png">Full-Res PNG</a></sub>
+</p>
+
+<table>
+  <tr>
+    <th width="50%">Final Hero Render (Wink, Camera &amp; Drink Props)</th>
+    <th width="50%">Mood &amp; Smile Look-Dev</th>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/resized/dahlia_best.png" alt="Dahlia Final Hero Render" width="100%"><br>
+      <sub><a href="docs/images/dahlia_best.png">Full-Res PNG</a></sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/mood.png" alt="Dahlia Mood &amp; Smile Render" width="100%">
+    </td>
+  </tr>
+</table>
 
 ### Full-Body Turnaround Strip
 
@@ -71,9 +91,18 @@ All renders, viewport captures, and turntables below are from the **[ArtStation 
 | :---: | :---: | :---: |
 | <img src="docs/images/exp_A_current.png" alt="Facial Micro-Tuning 4K PBR Portrait" width="100%"> | <img src="docs/images/06_clay_after_sculpt.png" alt="Level-3 Multires Physical Clay Sculpt" width="100%"> | <img src="docs/images/02_after_tuned_bald_right_profile.png" alt="Tuned Bald Right Profile" width="100%"> |
 
-| Blender Workbench Rig & Groom Overlays | Sculpt Viewport Close-Up (MatCap + Hair Curves) |
-| :---: | :---: |
-| <img src="docs/images/resized/dahlia_workbench_overlays.png" alt="Blender Workbench Rig and Groom Overlays" width="100%"><br><sub>[Full-Res PNG](docs/images/dahlia_workbench_overlays.png)</sub> | <img src="docs/images/ss.png" alt="Blender MatCap Micro-Pore and Strand Close-Up" width="100%"> |
+#### Blender Workbench Rig & Groom Overlays
+
+<p align="center">
+  <img src="docs/images/resized/dahlia_workbench_overlays.png" alt="Blender Workbench Rig and Groom Overlays" width="85%"><br>
+  <sub><a href="docs/images/dahlia_workbench_overlays.png">Full-Res PNG</a></sub>
+</p>
+
+#### Sculpt Viewport Close-Up (MatCap + Hair Curves)
+
+<p align="center">
+  <img src="docs/images/ss.png" alt="Blender MatCap Micro-Pore and Strand Close-Up" width="85%">
+</p>
 
 ### Turntable Videos
 
