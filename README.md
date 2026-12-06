@@ -40,6 +40,8 @@
 
 **Dahlia** is an open research pipeline for reconstructing **lifelike, animation-ready MetaHuman characters** from reference imagery inside **Blender 5.2+** — bridging Unreal Engine's **OpenRigLogic** DNA rigs, **CUDA differentiable inverse rendering**, **strand-level neural hair reconstruction**, and **Agent-MCP automation**.
 
+> **Why programmatic agentic 3D character creation?** Generating 3D character renders programmatically with agents isn't meant to replace artistic direction — it dramatically accelerates the leap from 2D concept art to fully realized 3D figures, letting teams rapidly iterate and evaluate how a character truly holds up in 3D space, lighting, and motion rather than guessing on a flat drawing board.
+
 Building a pseudo-realistic character like *Dahlia* typically breaks across fragmented tools: exporting from Unreal strips micro-sculpt detail and physics, single-shot 3D generators hallucinate clothing topology and muddy textures, and manual look-dev requires dozens of repetitive adjustments. Dahlia solves this by pairing specialized local engines with an agent-controlled Blender workspace:
 
 - **Full-Fidelity MetaHuman Assembly (`Stage 1`)**: Rebuilds complete `.manifest` exports over **Character DNA** with live OpenRigLogic wrinkle maps, Alembic grooms mapped to Blender 5.2 **XPBD Hair Dynamics**, cloth skin-culling masks, multi-layered PBR skin/eye/teeth shaders, and Poly Haven studio lighting.
