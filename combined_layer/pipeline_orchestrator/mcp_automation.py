@@ -285,6 +285,119 @@ def _run_stage4_im2haircut(scene: bpy.types.Scene, kwargs: dict[str, Any]) -> di
     }
 
 
+def _run_stage4b_hybrid_groom(scene: bpy.types.Scene, kwargs: dict[str, Any]) -> dict[str, Any]:
+    """Run Stage 4B: Hybrid MetaHuman Base Groom Component Analysis & Selective Im2Haircut Modification."""
+    from ..modules.im2haircut_metahuman.hair_component_manager import (
+        analyze_scene_hair_components,
+        capture_multi_axis_component_views,
+        execute_hybrid_hair_edit,
+    )
+
+    dp = scene.dahlia_pipeline
+    i2h = scene.im2haircut_metahuman
+    hair_name = kwargs.get("hair_name") or i2h.target_hair_object or None
+    py_exe = kwargs.get("pytorch_python_exe") or dp.pytorch_python_exe or i2h.pytorch_python_exe or None
+    ref_img = kwargs.get("reference_image") or kwargs.get("hair_reference_image") or dp.hair_reference_image or i2h.reference_image_path or None
+
+    selected = kwargs.get("components")
+    if isinstance(selected, str):
+        selected = [c.strip() for c in selected.split(",") if c.strip()]
+    if not selected:
+        selected = [item.name for item in i2h.hair_components if item.selected]
+
+    # Always ensure components are analyzed if none selected yet
+    if not selected:
+        analysis = analyze_scene_hair_components(scene=scene, hair_name=hair_name, pytorch_python=py_exe)
+        selected = [c["name"] for c in analysis["components"] if c["name"] in ("top_bun", "occipital_bun")]
+        if not selected and analysis["components"]:
+            selected = [analysis["components"][0]["name"]]
+
+    if kwargs.get("capture_views", False):
+        capture_multi_axis_component_views(scene=scene, hair_name=hair_name, pytorch_python=py_exe)
+
+    operation = str(kwargs.get("operation") or i2h.edit_operation or "regenerate")
+    prompt = str(kwargs.get("prompt") or i2h.edit_prompt or "")
+    overrides = kwargs.get("overrides")
+
+    res = execute_hybrid_hair_edit(
+        selected_components=list(selected),
+        operation=operation,
+        prompt=prompt,
+        reference_image=ref_img,
+        multiview_dir=kwargs.get("multiview_dir") or i2h.multiview_refs_dir or None,
+        overrides=overrides,
+        scene=scene,
+        hair_name=hair_name,
+        pytorch_python=py_exe,
+        inherit_original_material=bool(kwargs.get("inherit_original_material", i2h.inherit_original_material)),
+    )
+    return {
+        "ok": bool(res.get("ok")),
+        "status": "COMPLETED" if res.get("ok") else "FAILED",
+        "stage_id": "stage4b_hybrid_groom_modifier",
+        "selected_components": list(selected),
+        "operation": operation,
+        "result": res,
+    }
+
+
+def _run_stage4c_digital_salon(scene: bpy.types.Scene, kwargs: dict[str, Any]) -> dict[str, Any]:
+    """Run Stage 4C: Digital Salon CUDA Hair Physics & Agentic Multi-View Conversational Refinement."""
+    from ..modules.digital_salon.salon_bridge import (
+        digital_salon_auto_refine,
+        digital_salon_chat,
+        digital_salon_simulate,
+    )
+
+    dp = scene.dahlia_pipeline
+    ds = getattr(scene, "dahlia_digital_salon", None)
+    py_exe = kwargs.get("pytorch_python_exe") or dp.pytorch_python_exe or (ds.pytorch_python_exe if ds else "") or None
+    hair_name = kwargs.get("hair_name") or (ds.target_hair_object if ds else "") or None
+    mv_dir = kwargs.get("multiview_dir") or (ds.multiview_refs_dir if ds else "") or None
+    comps = kwargs.get("components") or (ds.target_components if ds else "top_bun")
+    mode = str(kwargs.get("mode", "auto_refine")).lower()
+
+    if mode == "chat":
+        res = digital_salon_chat(
+            message=str(kwargs.get("message") or (ds.chat_prompt if ds else "Refine ponytail physics")),
+            overrides=kwargs.get("overrides"),
+            scene=scene,
+            hair_name=hair_name,
+            multiview_dir=mv_dir,
+            components=comps,
+            sim_steps=int(kwargs.get("sim_steps", ds.sim_steps if ds else 28)),
+            pytorch_python=py_exe,
+        )
+    elif mode == "simulate":
+        res = digital_salon_simulate(
+            sim_steps=int(kwargs.get("sim_steps", ds.sim_steps if ds else 28)),
+            overrides=kwargs.get("overrides"),
+            scene=scene,
+            hair_name=hair_name,
+            multiview_dir=mv_dir,
+            components=comps,
+            pytorch_python=py_exe,
+        )
+    else:
+        res = digital_salon_auto_refine(
+            multiview_dir=mv_dir,
+            max_turns=int(kwargs.get("max_turns", ds.auto_refine_turns if ds else 7)),
+            reset_from_bun=bool(kwargs.get("reset_from_bun", ds.reset_from_bun_on_auto if ds else True)),
+            scene=scene,
+            hair_name=hair_name,
+            components=comps,
+            pytorch_python=py_exe,
+        )
+
+    return {
+        "ok": bool(res.get("ok")),
+        "status": "COMPLETED" if res.get("ok") else "FAILED",
+        "stage_id": "stage4c_digital_salon_physics",
+        "mode": mode,
+        "result": res,
+    }
+
+
 def run_stage(stage_id: str, **kwargs: Any) -> dict[str, Any]:
     """Execute any pipeline stage (implemented or future stub) with structured error handling."""
     scene = getattr(bpy.context, "scene", None)
@@ -307,6 +420,10 @@ def run_stage(stage_id: str, **kwargs: Any) -> dict[str, Any]:
             res = _run_stage2_micro_tuning(scene, kwargs)
         elif stage_id == "stage4_im2haircut_groom":
             res = _run_stage4_im2haircut(scene, kwargs)
+        elif stage_id == "stage4b_hybrid_groom_modifier":
+            res = _run_stage4b_hybrid_groom(scene, kwargs)
+        elif stage_id == "stage4c_digital_salon_physics":
+            res = _run_stage4c_digital_salon(scene, kwargs)
         else:
             res = {"ok": False, "status": "UNHANDLED_STAGE", "stage_id": stage_id}
 
@@ -364,6 +481,24 @@ def run_pipeline(
 
 def get_mcp_namespace() -> dict[str, Any]:
     """Expose a clean dict of MCP helper callables for `bpy.app.driver_namespace['dahlia_mcp']`."""
+    from ..modules.im2haircut_metahuman.hair_component_manager import (
+        analyze_scene_hair_components,
+        capture_multi_axis_component_views,
+        execute_hybrid_hair_edit,
+        prepare_multiview_reference_guides,
+        revert_hair_to_baseline,
+        set_component_highlight_mode,
+        verify_hair_integrity,
+    )
+
+    from ..modules.digital_salon.salon_bridge import (
+        digital_salon_auto_refine,
+        digital_salon_chat,
+        digital_salon_reset_bun,
+        digital_salon_simulate,
+        digital_salon_status,
+    )
+
     return {
         "status": dahlia_status,
         "verify": verify_scene_state,
@@ -371,4 +506,19 @@ def get_mcp_namespace() -> dict[str, Any]:
         "run_stage": run_stage,
         "run_pipeline": run_pipeline,
         "list_stages": list_stages,
+        # Stage 4B: Antigravity Agent Multi-View Hair & Frizz Refinement MCP Tools
+        "analyze_hair_components": analyze_scene_hair_components,
+        "capture_hair_views": capture_multi_axis_component_views,
+        "prepare_multiview_guides": prepare_multiview_reference_guides,
+        "toggle_hair_highlights": set_component_highlight_mode,
+        "apply_hair_prompt": execute_hybrid_hair_edit,
+        "refine_hair_component": execute_hybrid_hair_edit,
+        "verify_hair_integrity": verify_hair_integrity,
+        "revert_hair_baseline": revert_hair_to_baseline,
+        # Stage 4C: Digital Salon Physics-Based Hair Simulation & Agentic Copilot MCP Tools
+        "digital_salon_chat": digital_salon_chat,
+        "digital_salon_simulate": digital_salon_simulate,
+        "digital_salon_auto_refine": digital_salon_auto_refine,
+        "digital_salon_reset_bun": digital_salon_reset_bun,
+        "digital_salon_status": digital_salon_status,
     }

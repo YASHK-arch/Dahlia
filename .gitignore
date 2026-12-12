@@ -61,8 +61,11 @@ dist/*.zip
 # Heavy local engines, model weights, and generated pipeline outputs
 # =============================================================================
 external_engines/
+third_party/
 outputs/
 test_dress/
 test_face/
 exports/
 ARTSTATION_PROFILE_CONTENT/
+
+dahlia_micro_tuned.blend

@@ -4,6 +4,7 @@ Installs and registers all Dahlia character reconstruction modules in one packag
 - Stage 1: Character Assembly (`character_assembly`)
 - Stage 2: Facial Micro-Tuning (`facial_micro_tuning`)
 - Stage 4: Im2Haircut MetaHuman Groomer (`im2haircut_metahuman`)
+- Stage 4C: Digital Salon Physics & Agentic Copilot (`digital_salon`)
 - Unified Pipeline & MCP Agent Orchestrator (`pipeline_orchestrator`) + Future Bland Nodes
 """
 
@@ -15,7 +16,7 @@ import bpy
 
 from . import pipeline_orchestrator
 from .bridge.dependency_manager import detect_legacy_module_conflicts
-from .modules import character_assembly, facial_micro_tuning, im2haircut_metahuman
+from .modules import character_assembly, digital_salon, facial_micro_tuning, im2haircut_metahuman
 from .pipeline_orchestrator import mcp_automation as mcp
 
 
@@ -54,6 +55,7 @@ def register() -> None:
         ("character_assembly", character_assembly),
         ("facial_micro_tuning", facial_micro_tuning),
         ("im2haircut_metahuman", im2haircut_metahuman),
+        ("digital_salon", digital_salon),
     )
     for mod_key, mod in module_map:
         if mod_key in conflicts:
@@ -71,6 +73,7 @@ def unregister() -> None:
         "character_assembly": character_assembly,
         "facial_micro_tuning": facial_micro_tuning,
         "im2haircut_metahuman": im2haircut_metahuman,
+        "digital_salon": digital_salon,
         "pipeline_orchestrator": pipeline_orchestrator,
     }
     for mod_key in reversed(_REGISTERED_MODULES):
