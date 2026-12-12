@@ -78,7 +78,6 @@ ALL_FUTURE_NODES: dict[str, FutureStubNode] = {
         Stage3HunyuanHardSurfaceNode(),
         Stage3AssetLibrariesNode(),
         Stage3PreDrapePreviewNode(),
-        Stage4HybridGroomNode(),
         Stage5ExpressionVerifierNode(),
     )
 }

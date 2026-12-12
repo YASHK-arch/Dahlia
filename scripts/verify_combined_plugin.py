@@ -28,14 +28,16 @@ def check_pipeline_and_stubs() -> None:
     from pipeline import DahliaPipelineOrchestrator, build_mcp_status_snippet
 
     orch = DahliaPipelineOrchestrator(repo_root=REPO_ROOT)
-    assert len(ALL_FUTURE_NODES) == 8, f"Expected 8 future stubs, got {len(ALL_FUTURE_NODES)}"
+    assert len(ALL_FUTURE_NODES) == 7, f"Expected 7 future stubs (Stage 4B implemented), got {len(ALL_FUTURE_NODES)}"
     for sid in ALL_FUTURE_NODES:
         res = orch.run_future_stub(sid, {"test": True})
         assert res["ok"] is True and res["safe_noop"] is True and res["status"] == "NOT_IMPLEMENTED_STUB"
 
     snippet = build_mcp_status_snippet()
     assert "dahlia_mcp" in snippet
-    print(f"[OK] Verified {len(ALL_FUTURE_NODES)} non-breaking future stub nodes and MCP helpers.")
+    print(
+        f"[OK] Verified {len(ALL_FUTURE_NODES)} future stub nodes, Stage 4B/4C hair stages, and MCP helpers."
+    )
 
 
 def check_extension_zip() -> Path:
@@ -52,6 +54,9 @@ def check_extension_zip() -> Path:
         "modules/character_assembly/__init__.py",
         "modules/facial_micro_tuning/__init__.py",
         "modules/im2haircut_metahuman/__init__.py",
+        "modules/im2haircut_metahuman/hair_component_manager.py",
+        "modules/digital_salon/__init__.py",
+        "modules/digital_salon/salon_bridge.py",
         "pipeline_orchestrator/__init__.py",
         "pipeline_orchestrator/mcp_automation.py",
         "pipeline_orchestrator/stubs.py",

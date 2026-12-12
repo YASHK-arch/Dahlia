@@ -142,13 +142,28 @@ PIPELINE_STAGES: tuple[StageSpec, ...] = (
         stage_id="stage4b_hybrid_groom_modifier",
         order=45,
         title="Stage 4B: Hybrid Base Groom + Im2Haircut",
-        status="FUTURE_STUB",
-        engine="MetaHuman Groom + Selective Im2Haircut (Planned)",
+        status="IMPLEMENTED",
+        engine="ML Component Analyzer + Selective Hybrid Im2Haircut + MCP Refiner",
         description=(
-            "Start from the closest native MetaHuman scalp groom and selectively modify/replace "
-            "regions (e.g., bun -> ponytail) using Im2Haircut + MCP."
+            "Start from the imported MetaHuman scalp groom, ML-segment and visually label unique "
+            "hair components across multi-axis previews, and selectively remove/modify/regenerate "
+            "components (e.g., top_bun -> ponytail) while inheriting materials, rigs, and XPBD physics."
         ),
-        depends_on=("stage1_character_assembly", "stage4_im2haircut_groom"),
+        depends_on=("stage1_character_assembly",),
+        human_gate=True,
+    ),
+    StageSpec(
+        stage_id="stage4c_digital_salon_physics",
+        order=46,
+        title="Stage 4C: Digital Salon Physics & Agentic Copilot",
+        status="IMPLEMENTED",
+        engine="Digital Salon CUDA (Implicit Elastic + Volumetric SDF + FLIP/PIC + Tony Sensei Copilot)",
+        description=(
+            "Physics-based hair simulation and conversational fine-control grooming ported from Digital Salon: "
+            "uncoils MetaHuman components (e.g., top_bun) through physical elastic ties, implicit bend/torsion "
+            "springs, 3D head/shoulder SDF friction, FLIP/PIC volume, and automated multi-view agent conversations."
+        ),
+        depends_on=("stage1_character_assembly",),
         human_gate=True,
     ),
     StageSpec(

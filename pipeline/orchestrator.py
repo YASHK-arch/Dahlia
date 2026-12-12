@@ -82,6 +82,109 @@ class DahliaPipelineOrchestrator:
             "bundle_dir": str(target_out),
         }
 
+    def run_hybrid_groom_cuda(
+        self,
+        base_groom_npz: Path,
+        component_labels_npz: Path,
+        component_manifest: Path,
+        metahuman_npz: Path,
+        components: list[str],
+        operation: str = "regenerate",
+        prompt: str = "",
+        reference_image: Path | None = None,
+        multiview_dir: Path | None = None,
+        overrides: dict[str, Any] | None = None,
+        out_dir: Path | None = None,
+    ) -> dict[str, Any]:
+        """Run Stage 4B Multi-View Hybrid MetaHuman Groom Modification on CUDA PyTorch."""
+        if self.pytorch_python is None:
+            return {"ok": False, "error": "CUDA PyTorch python executable not found."}
+
+        script = self.repo_root / "engines" / "im2haircut_metahuman" / "scripts" / "05_hybrid_modify_groom.py"
+        target_out = out_dir or (self.outputs_dir / "hybrid_groom_bundle")
+        target_out.mkdir(parents=True, exist_ok=True)
+        cmd = [
+            str(self.pytorch_python),
+            str(script),
+            "--base_groom_npz", str(base_groom_npz),
+            "--component_labels_npz", str(component_labels_npz),
+            "--component_manifest", str(component_manifest),
+            "--metahuman_npz", str(metahuman_npz),
+            "--components", ",".join(components),
+            "--operation", operation,
+            "--prompt", prompt,
+            "--out_dir", str(target_out),
+        ]
+        if reference_image is not None and reference_image.is_file():
+            cmd.extend(["--reference_image", str(reference_image)])
+        if multiview_dir is not None and multiview_dir.is_dir():
+            cmd.extend(["--multiview_dir", str(multiview_dir)])
+        if overrides:
+            ov_p = target_out / "overrides.json"
+            ov_p.write_text(json.dumps(overrides, indent=2), encoding="utf-8")
+            cmd.extend(["--overrides_json", str(ov_p)])
+
+        proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
+        if proc.returncode != 0:
+            return {"ok": False, "failed_script": script.name, "stderr": proc.stderr[-1000:]}
+        return {
+            "ok": (target_out / "HybridGroomManifest.json").is_file(),
+            "bundle_dir": str(target_out),
+        }
+
+    def run_digital_salon_cuda(
+        self,
+        base_groom_npz: Path,
+        component_labels_npz: Path,
+        component_manifest: Path,
+        metahuman_npz: Path,
+        mode: str = "auto_refine",
+        components: list[str] | None = None,
+        multiview_dir: Path | None = None,
+        message: str = "",
+        max_turns: int = 7,
+        reset_from_bun: bool = True,
+        overrides: dict[str, Any] | None = None,
+        out_dir: Path | None = None,
+    ) -> dict[str, Any]:
+        """Run Stage 4C Digital Salon CUDA Hair Physics & Agentic Copilot Refinement."""
+        if self.pytorch_python is None:
+            return {"ok": False, "error": "CUDA PyTorch python executable not found."}
+
+        script = self.repo_root / "engines" / "digital_salon" / "scripts" / "run_digital_salon.py"
+        target_out = out_dir or (self.outputs_dir / "digital_salon_bundle")
+        target_out.mkdir(parents=True, exist_ok=True)
+        cmd = [
+            str(self.pytorch_python),
+            str(script),
+            "--mode", mode,
+            "--base_groom_npz", str(base_groom_npz),
+            "--component_labels_npz", str(component_labels_npz),
+            "--component_manifest", str(component_manifest),
+            "--metahuman_npz", str(metahuman_npz),
+            "--components", ",".join(components or ["top_bun"]),
+            "--out_dir", str(target_out),
+            "--max_turns", str(max_turns),
+        ]
+        if multiview_dir is not None and multiview_dir.is_dir():
+            cmd.extend(["--multiview_dir", str(multiview_dir)])
+        if message:
+            cmd.extend(["--message", message])
+        if reset_from_bun:
+            cmd.append("--reset_from_bun")
+        if overrides:
+            ov_p = target_out / "overrides.json"
+            ov_p.write_text(json.dumps(overrides, indent=2), encoding="utf-8")
+            cmd.extend(["--overrides_json", str(ov_p)])
+
+        proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
+        if proc.returncode != 0:
+            return {"ok": False, "failed_script": script.name, "stderr": proc.stderr[-1000:]}
+        return {
+            "ok": (target_out / "DigitalSalonManifest.json").is_file(),
+            "bundle_dir": str(target_out),
+        }
+
     def run_future_stub(self, stage_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
         node = ALL_FUTURE_NODES.get(stage_id)
         if node is None:
