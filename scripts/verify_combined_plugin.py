@@ -35,7 +35,9 @@ def check_pipeline_and_stubs() -> None:
 
     snippet = build_mcp_status_snippet()
     assert "dahlia_mcp" in snippet
-    print(f"[OK] Verified {len(ALL_FUTURE_NODES)} non-breaking future stub nodes, Stage 4B hybrid groom, and MCP helpers.")
+    print(
+        f"[OK] Verified {len(ALL_FUTURE_NODES)} future stub nodes, Stage 4B/4C hair stages, and MCP helpers."
+    )
 
 
 def check_extension_zip() -> Path:

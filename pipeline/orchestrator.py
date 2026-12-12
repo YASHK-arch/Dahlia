@@ -96,7 +96,7 @@ class DahliaPipelineOrchestrator:
         overrides: dict[str, Any] | None = None,
         out_dir: Path | None = None,
     ) -> dict[str, Any]:
-        """Run Stage 4B Multi-View Hybrid MetaHuman Groom Modification with Reference-Inherited Frizz on CUDA PyTorch."""
+        """Run Stage 4B Multi-View Hybrid MetaHuman Groom Modification on CUDA PyTorch."""
         if self.pytorch_python is None:
             return {"ok": False, "error": "CUDA PyTorch python executable not found."}
 

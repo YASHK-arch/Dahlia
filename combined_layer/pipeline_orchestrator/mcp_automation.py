@@ -297,7 +297,13 @@ def _run_stage4b_hybrid_groom(scene: bpy.types.Scene, kwargs: dict[str, Any]) ->
     i2h = scene.im2haircut_metahuman
     hair_name = kwargs.get("hair_name") or i2h.target_hair_object or None
     py_exe = kwargs.get("pytorch_python_exe") or dp.pytorch_python_exe or i2h.pytorch_python_exe or None
-    ref_img = kwargs.get("reference_image") or kwargs.get("hair_reference_image") or dp.hair_reference_image or i2h.reference_image_path or None
+    ref_img = (
+        kwargs.get("reference_image")
+        or kwargs.get("hair_reference_image")
+        or dp.hair_reference_image
+        or i2h.reference_image_path
+        or None
+    )
 
     selected = kwargs.get("components")
     if isinstance(selected, str):
@@ -481,6 +487,13 @@ def run_pipeline(
 
 def get_mcp_namespace() -> dict[str, Any]:
     """Expose a clean dict of MCP helper callables for `bpy.app.driver_namespace['dahlia_mcp']`."""
+    from ..modules.digital_salon.salon_bridge import (
+        digital_salon_auto_refine,
+        digital_salon_chat,
+        digital_salon_reset_bun,
+        digital_salon_simulate,
+        digital_salon_status,
+    )
     from ..modules.im2haircut_metahuman.hair_component_manager import (
         analyze_scene_hair_components,
         capture_multi_axis_component_views,
@@ -489,14 +502,6 @@ def get_mcp_namespace() -> dict[str, Any]:
         revert_hair_to_baseline,
         set_component_highlight_mode,
         verify_hair_integrity,
-    )
-
-    from ..modules.digital_salon.salon_bridge import (
-        digital_salon_auto_refine,
-        digital_salon_chat,
-        digital_salon_reset_bun,
-        digital_salon_simulate,
-        digital_salon_status,
     )
 
     return {
