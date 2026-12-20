@@ -69,3 +69,9 @@ exports/
 ARTSTATION_PROFILE_CONTENT/
 
 dahlia_micro_tuned.blend
+
+# Local consolidated asset staging (large, do not commit)
+raw/
+model-to-metahuman_ue5.8-direct-export/
+ref_masks/
+

@@ -9,7 +9,7 @@ Usage:
     --components top_bun \
     --operation regenerate \
     --prompt "Replace top_bun with high natural ponytail matching 4-view references with inherited hair frizz" \
-    --reference_image docs/images/dahlia_ponytail.png \
+    --reference_image renders/dahlia_ponytail.png \
     --multiview_dir outputs/hair_editor/multiview_refs \
     --out_dir outputs/hair_editor/hybrid_bundle
 """

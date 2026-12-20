@@ -101,7 +101,7 @@ class I2HSceneProperties(PropertyGroup):
     )
     reference_image_path: StringProperty(
         name="Front Reference Image",
-        description="Front-view portrait image of the target hairstyle (e.g. docs/images/dahlia_ponytail.png)",
+        description="Front-view portrait image of the target hairstyle (e.g. renders/dahlia_ponytail.png)",
         subtype="FILE_PATH",
         default="",
     )

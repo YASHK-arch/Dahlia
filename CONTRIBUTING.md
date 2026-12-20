@@ -119,4 +119,4 @@ This validates:
 
 - Update [README.md](README.md), [docs/architecture.md](docs/architecture.md), or [pipeline/specs/agent_mcp_protocol.md](pipeline/specs/agent_mcp_protocol.md) whenever adding operators, pipeline stages, or MCP commands.
 - Add an entry under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
-- Reference only committed assets inside `docs/images/` (never link temporary files in `outputs/`).
+- Reference only committed assets inside `renders/` (never link temporary files in `outputs/`).
