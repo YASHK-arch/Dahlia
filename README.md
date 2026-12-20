@@ -14,7 +14,7 @@
 - **Research Report:** [Dahlia_Lifelike_Reconstruction_Research_Report.pdf](Dahlia_Lifelike_Reconstruction_Research_Report.pdf)
 
 <p align="center">
-  <img src="docs/images/artstation_github_repo_cover.png" alt="Dahlia Engine Cover — ArtStation Showcase" width="100%">
+  <img src="renders/artstation_github_repo_cover.png" alt="Dahlia Engine Cover — ArtStation Showcase" width="100%">
 </p>
 
 ---
@@ -61,8 +61,8 @@ All renders, viewport captures, and turntables below are from the **[ArtStation 
 #### Im2Haircut Ponytail Groom Variant
 
 <p align="center">
-  <img src="docs/images/resized/dahlia_ponytail.png" alt="Dahlia Im2Haircut Ponytail Variant" width="75%"><br>
-  <sub><a href="docs/images/dahlia_ponytail.png">Full-Res PNG</a></sub>
+  <img src="renders/resized/dahlia_ponytail.png" alt="Dahlia Im2Haircut Ponytail Variant" width="75%"><br>
+  <sub><a href="renders/dahlia_ponytail.png">Full-Res PNG</a></sub>
 </p>
 
 <table>
@@ -72,11 +72,11 @@ All renders, viewport captures, and turntables below are from the **[ArtStation 
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/images/resized/dahlia_best.png" alt="Dahlia Final Hero Render" width="100%"><br>
-      <sub><a href="docs/images/dahlia_best.png">Full-Res PNG</a></sub>
+      <img src="renders/resized/dahlia_best.png" alt="Dahlia Final Hero Render" width="100%"><br>
+      <sub><a href="renders/dahlia_best.png">Full-Res PNG</a></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/images/mood.png" alt="Dahlia Mood &amp; Smile Render" width="100%">
+      <img src="renders/mood.png" alt="Dahlia Mood &amp; Smile Render" width="100%">
     </td>
   </tr>
 </table>
@@ -84,33 +84,33 @@ All renders, viewport captures, and turntables below are from the **[ArtStation 
 ### Full-Body Turnaround Strip
 
 <p align="center">
-  <img src="docs/images/dahlia_full_body_strip.png" alt="Dahlia Full-Body 4-View Turnaround Strip" width="100%">
+  <img src="renders/dahlia_full_body_strip.png" alt="Dahlia Full-Body 4-View Turnaround Strip" width="100%">
 </p>
 
 ### Facial Micro-Tuning, Physical Multires Sculpt & Viewport Overlays
 
 | Stage 2 4K Biophysical PBR & Eye Shader | 1.54M-Vert Level-3 Multires Clay Sculpt | Tuned Cranial & Nasolabial Profile |
 | :---: | :---: | :---: |
-| <img src="docs/images/exp_A_current.png" alt="Facial Micro-Tuning 4K PBR Portrait" width="100%"> | <img src="docs/images/06_clay_after_sculpt.png" alt="Level-3 Multires Physical Clay Sculpt" width="100%"> | <img src="docs/images/02_after_tuned_bald_right_profile.png" alt="Tuned Bald Right Profile" width="100%"> |
+| <img src="renders/exp_A_current.png" alt="Facial Micro-Tuning 4K PBR Portrait" width="100%"> | <img src="renders/06_clay_after_sculpt.png" alt="Level-3 Multires Physical Clay Sculpt" width="100%"> | <img src="renders/02_after_tuned_bald_right_profile.png" alt="Tuned Bald Right Profile" width="100%"> |
 
 #### Blender Workbench Rig & Groom Overlays
 
 <p align="center">
-  <img src="docs/images/resized/dahlia_workbench_overlays.png" alt="Blender Workbench Rig and Groom Overlays" width="85%"><br>
-  <sub><a href="docs/images/dahlia_workbench_overlays.png">Full-Res PNG</a></sub>
+  <img src="renders/resized/dahlia_workbench_overlays.png" alt="Blender Workbench Rig and Groom Overlays" width="85%"><br>
+  <sub><a href="renders/dahlia_workbench_overlays.png">Full-Res PNG</a></sub>
 </p>
 
 #### Sculpt Viewport Close-Up (MatCap + Hair Curves)
 
 <p align="center">
-  <img src="docs/images/ss.png" alt="Blender MatCap Micro-Pore and Strand Close-Up" width="85%">
+  <img src="renders/ss.png" alt="Blender MatCap Micro-Pore and Strand Close-Up" width="85%">
 </p>
 
 ### Turntable Videos
 
 | Still-Camera Portrait Turntable | Full-Body Cycles Turntable | MatCap Sculpt & Topology Turntable |
 | :---: | :---: | :---: |
-| [Watch `dahlia_turntable_still_cam.mp4`](docs/images/dahlia_turntable_still_cam.mp4) *(9.34 MB)* | [Watch `dahlia_turntable_full_body.mp4`](docs/images/dahlia_turntable_full_body.mp4) *(3.85 MB)* | [Watch `dahlia_turntable_matcap.mp4`](docs/images/dahlia_turntable_matcap.mp4) *(7.89 MB)* |
+| [Watch `dahlia_turntable_still_cam.mp4`](renders/dahlia_turntable_still_cam.mp4) *(9.34 MB)* | [Watch `dahlia_turntable_full_body.mp4`](renders/dahlia_turntable_full_body.mp4) *(3.85 MB)* | [Watch `dahlia_turntable_matcap.mp4`](renders/dahlia_turntable_matcap.mp4) *(7.89 MB)* |
 
 ---
 

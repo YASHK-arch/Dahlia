@@ -16,7 +16,13 @@ import bpy
 
 from . import pipeline_orchestrator
 from .bridge.dependency_manager import detect_legacy_module_conflicts
-from .modules import character_assembly, digital_salon, facial_micro_tuning, im2haircut_metahuman
+from .modules import (
+    character_assembly,
+    digital_salon,
+    facial_micro_tuning,
+    fashioncraft_atelier,
+    im2haircut_metahuman,
+)
 from .pipeline_orchestrator import mcp_automation as mcp
 
 
@@ -54,6 +60,7 @@ def register() -> None:
     module_map = (
         ("character_assembly", character_assembly),
         ("facial_micro_tuning", facial_micro_tuning),
+        ("fashioncraft_atelier", fashioncraft_atelier),
         ("im2haircut_metahuman", im2haircut_metahuman),
         ("digital_salon", digital_salon),
     )
@@ -72,6 +79,7 @@ def unregister() -> None:
     module_lookup = {
         "character_assembly": character_assembly,
         "facial_micro_tuning": facial_micro_tuning,
+        "fashioncraft_atelier": fashioncraft_atelier,
         "im2haircut_metahuman": im2haircut_metahuman,
         "digital_salon": digital_salon,
         "pipeline_orchestrator": pipeline_orchestrator,

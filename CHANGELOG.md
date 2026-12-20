@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Non-Breaking Future Bland Stub Nodes** (`stage0_rl_autosolve`, `stage3a_concept_classifier`, `stage3b_fashioncraft_garment`, `stage3c_hunyuan_hardsurface`, `stage3d_asset_library_search`, `stage3e_predrape_preview_gate`, `stage4b_hybrid_groom_modifier`, `stage5_expression_verifier`) in `combined_layer/pipeline_orchestrator/stubs.py` and `engines/future_stubs/`.
 - Unified CUDA engine layout under `engines/facial_micro_tuning/` and `engines/im2haircut_metahuman/`.
 - External orchestration layer (`pipeline/`) and packaging/verification scripts (`scripts/package_combined_plugin.py`, `scripts/verify_combined_plugin.py`).
-- Curated visual showcase renders and research report (`Dahlia_Lifelike_Reconstruction_Research_Report.pdf`, `docs/architecture.md`, `docs/images/`).
+- Curated visual showcase renders and research report (`Dahlia_Lifelike_Reconstruction_Research_Report.pdf`, `docs/architecture.md`, `renders/`).
 
 ### Changed
 - Replaced hardcoded machine paths across Blender operators and CUDA scripts with dynamic resolution via `combined_layer.bridge.dependency_manager`.
