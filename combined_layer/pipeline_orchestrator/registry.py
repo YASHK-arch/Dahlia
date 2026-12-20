@@ -64,11 +64,11 @@ PIPELINE_STAGES: tuple[StageSpec, ...] = (
         stage_id="stage3a_concept_classifier",
         order=30,
         title="Stage 3A: Concept Classifier & Splitter",
-        status="FUTURE_STUB",
-        engine="VLM / Concept Analyzer (Planned)",
+        status="IMPLEMENTED",
+        engine="fashioncraft_atelier + concept_extractor",
         description=(
-            "Split reference outfit concepts into deformable garments vs. hard-surface armor, "
-            "straps, holsters, and props."
+            "Split reference outfit concepts into deformable garments, hard-surface props, "
+            "programmatic cloth strips, and headwear refinements with extracted crops."
         ),
         depends_on=("stage1_character_assembly",),
         human_gate=False,
@@ -77,11 +77,11 @@ PIPELINE_STAGES: tuple[StageSpec, ...] = (
         stage_id="stage3b_fashioncraft_garment",
         order=32,
         title="Stage 3B: FashionCraft Garment & Cloth Sim",
-        status="FUTURE_STUB",
-        engine="FashionCraft (Planned)",
+        status="IMPLEMENTED",
+        engine="FashionCraft v0.2.7 Headless MCP + 2D Pattern Unwrapper",
         description=(
-            "Construct multi-part garments locally from extracted garment patterns and drape "
-            "with cloth physics over the MetaHuman body."
+            "Unwrap cloth assets into 2D sewing patterns, sew garments in FashionCraft, "
+            "and drape with VBD/OGC cloth physics directly onto the MetaHuman body."
         ),
         depends_on=("stage3a_concept_classifier",),
         human_gate=False,
@@ -90,11 +90,11 @@ PIPELINE_STAGES: tuple[StageSpec, ...] = (
         stage_id="stage3c_hunyuan_hardsurface",
         order=34,
         title="Stage 3C: Hunyuan3D Hard-Surface + Refiner",
-        status="FUTURE_STUB",
-        engine="Hunyuan3D-2 + Micro-Sculpt Agent (Planned)",
+        status="IMPLEMENTED",
+        engine="Hunyuan3D-2 Local CUDA + Cycles PBR Refiner",
         description=(
-            "Generate rigid accessories/props locally with Hunyuan3D-2 and refine textures "
-            "and sharp micro-sculpt details."
+            "Generate rigid accessories/props locally with Hunyuan3D-2 and refine PBR "
+            "materials, scale, and rig attachment on the character."
         ),
         depends_on=("stage3a_concept_classifier",),
         human_gate=False,
