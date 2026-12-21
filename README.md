@@ -56,7 +56,7 @@ The goal of Dahlia is to take annotated 2D concept art and reconstruct a complet
   <tr>
     <td align="center" valign="top">
       <img src="renders/pixie-renders/wood_gatherer_concept_art.jpg" alt="Wood Gatherer 2D Concept Art Sheet" width="100%"><br>
-      <sub>Annotated character study driving MetaHuman assembly, outfit, props, pose &amp; palette</sub>
+      <sub>Annotated character study driving MetaHuman assembly, outfit, props, pose &amp; palette (this is an image I got from Pinterest)</sub>
     </td>
     <td align="center" valign="top">
       <img src="renders/pixie-renders/pixie_full_highres.png" alt="Marta Final High-Resolution 3D Cycles Render" width="100%"><br>
